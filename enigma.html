@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escape Room - Il Segreto di Villa Turnkey</title>
+    <style>
+	body
+	{
+		background-color:green;
+		color:orange;
+	}
+	h1
+	{
+	 font-weight:bold ;
+	 font-style:italic;
+	 text-align:center;
+	 
+	}
+	.puzzle{background-color:#264d26; 
+	  border: 2px solid orange;
+	  border-radius: 8px;
+	  padding: 20px;
+	  margin: 20px 0;
+	 } 
+	 
+	h2{
+	   color:#ffd700;
+	   margin-top:0;
+	 
+	 } 
+	 
+	 #verifica {
+	    padding: 10px 15px;
+		font-size: 16px;
+		background-color: orange;
+		color: black; 
+		font-weight: bold;
+		bolder: none;
+		bolder-radius: 4px; 
+		cursor:pointer;
+	 
+	 } 
+	 
+	  #messaggio { 
+	     font-weight: bold;
+		 font-size: 18px;
+	     margin-top:15px;
+		 
+	 } 
+	 
+	 #successivo {
+	 
+	    padding: 10px 20px;
+        font-size: 16px;
+        background-color: #4caf50;
+        color: white;
+        font-weight: bold;
+        bolder: none; 
+        bolder-radius: 4px;
+        cursor: pointer;
+        margin-top:10px;
+
+	  }	
+
+       dialog {
+            background-color: #1a381a;
+            color: white;
+            border: 3px solid orange;
+            border-radius: 12px;
+            padding: 30px 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+            min-width: 280px;
+            animation: comparsa 0.3s ease-out;
+       ) 
+
+       	dialog::backdrop {
+            background-color: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(2px);
+       } 
+
+        dialog.vittoria{
+            border-color: #ffd700;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
+        } 
+
+         dialog.vittoria h2 {
+            color: #ffd700;
+        } 
+
+        dialog.sconfitta {
+            border-color: #ff4d4d;
+            box-shadow: 0 0 25px rgba(255, 77, 77, 0.4);
+        }	
+
+          }
+        dialog.sconfitta h2 {
+            color: #ff4d4d;
+        } 
+
+         #esito {
+            font-size: 18px;
+            margin: 15px 0 25px 0;
+            line-height: 1.4;
+        } n                                                                                                         		
+	</style>
+</head>
+<body>
+
+    <!-- 1. Titolo della pagina -->
+    <h1>Il Segreto di Villa Turnkey</h1>
+
+    <!-- 2. Breve introduzione -->
+    <p>Il vento ulula contro le finestre ad arco di Villa Turnkey, una dimora abbandonata che nasconde un antico segreto. Ti trovi nell'atrio principale. Risolvi gli enigmi della villa e trova le combinazioni per riuscire a fuggire.</p>
+
+    <!-- 3. Contenitore dell'enigma -->
+    <div class="puzzle">
+        <h2>⏳ CAPITOLO 1: L'Atrio e la Lettera Simmetrica</h2>
+        
+        <!-- 4. Contenuto dell'enigma -->
+        <p>Davanti a te c'è una porta blindata con un display che richiede la prima lettera del codice.</p>
+        <p>Sotto lo schermo, un'incisione recita: «Sono la prima lettera di una parola che tutti cercano ma nessuno può comprare: il Tempo. Vivo nel passato, non esisto nel presente, ma sarò la prima a salutare il futuro. Se mi guardi allo specchio, io resto esattamente identica, ma se mi capovolgi a testa in giù, divento il simbolo di una strada senza uscita (una strada a 'V'). Chi sono?»</p>
+        <p><em>(Indizio: Guarda bene come sono scritte le lettere maiuscole)</em></p>
+    </div>
+
+    <!-- 5. Richiesta del codice -->
+    <p>Inserisci il codice di quattro caratteri:</p>
+
+    <!-- 6. Campo per inserire il codice -->
+    <input type="text" id="codice" maxlength="4">
+
+    <!-- 7. Pulsante di verifica -->
+    <button type="button" id="verifica" onclick="controlla()">Inserisci codice</button>
+
+	<dialog id="myModal">
+	  <h2>Titolo della finestra</h2>
+	  <p id="esito">Contenuto della modale.</p>
+	  <form method="dialog">
+		<button id="closeModal">Chiudi</button>
+	  </form>
+	</dialog>
+		
+    <!-- 8. Area del messaggio -->
+    <p id="messaggio"></p>
+
+    <!-- 9. Pulsante per proseguire -->
+    <button type="button" id="successivo" disabled>Vai alla pagina successiva</button>
+<script> 
+
+    function controlla() {
+	const modal = document.getElementById("myModal");
+	modal.showModal();
+    let ok = codice.value==="TVAA";
+	const esito =document.getElementById("esito");
+    esito.innerText = ok ? "HAI VINTO" : "HAI PERSO";
+    avanti.disabled = !ok;
+	modal.addEventListener("click", (e) => {
+		if (e.target === modal) modal.close();
+	});
+     }
+</script>
+  </body>
+</html>
